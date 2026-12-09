@@ -25,8 +25,7 @@
     border: 1px solid rgba(138, 43, 226, 0.5);
     border-radius: 18px;
     padding: 35px 30px;
-    box-shadow: 0 0 30px rgba(138, 43, 226, 0.35),
-                0 0 80px rgba(75, 0, 130, 0.25);
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.35), 0 0 80px rgba(75, 0, 130, 0.25);
     backdrop-filter: blur(8px);
   }
 
@@ -51,9 +50,7 @@
     letter-spacing: 1px;
   }
 
-  .field {
-    margin-bottom: 22px;
-  }
+  .field { margin-bottom: 22px; }
 
   label {
     display: block;
@@ -63,9 +60,7 @@
     color: #c4b5fd;
   }
 
-  input[type="text"],
-  input[type="number"],
-  textarea {
+  input[type="text"], textarea {
     width: 100%;
     padding: 12px 14px;
     background: rgba(255, 255, 255, 0.05);
@@ -148,10 +143,7 @@
     margin-top: 18px;
     padding: 14px;
     text-align: center;
-    background: rgba(34, 197, 94, 0.15);
-    border: 1px solid #22c55e;
     border-radius: 10px;
-    color: #86efac;
     font-weight: 600;
     font-size: 0.92rem;
   }
@@ -227,65 +219,73 @@
 </div>
 
 <script>
-  // 🔴 COLE AQUI A URL DO SEU WEBHOOK
-  const WEBHOOK_URL = "https://discord.com/api/webhooks/1580215318004109415/l-c1dE2ljPx4IwLGHOxhJ2_tSrarqA28WhGZshqodVH8Kgul70wdrFmUu_c4Oz9KxYSA";
+  // 🔴 COLE AQUI O LINK DO SEU APLICATIVO DA WEB DO APPS SCRIPT (Termina com /exec)
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeVms146FI7T4gZUuhb5rvECtIno6gZsHEsBVoG8_2lPid6fmGO548QkdzdGjkjQKM-Q/exec";
 
-  document.getElementById('mysticForm').addEventListener('submit', async function(e) {
+  const form = document.getElementById('mysticForm');
+  const successBox = document.getElementById('success');
+
+  form.addEventListener('submit', async function(e) {
     e.preventDefault();
-    const form = e.target;
+
+    const btnSubmit = form.querySelector('button[type="submit"]');
+    const textoOriginalBtn = btnSubmit.textContent;
+    btnSubmit.textContent = "Enviando...";
+    btnSubmit.disabled = true;
 
     const servicos = [...form.querySelectorAll('input[name="servico"]:checked')]
                      .map(c => c.value).join(', ') || 'Nenhum';
 
-    const embed = {
-      title: "MYSTIC FORMULÁRIO – Nova Resposta",
-      color: 0xa855f7,
-      fields: [
-        { name: "1. Nick no Discord", value: form.nick.value || "—", inline: true },
-        { name: "2. Level no Blox Fruits", value: form.level.value || "—", inline: true },
-        { name: "3. Upa até qual level", value: form.upto.value || "—", inline: true },
-        { name: "4. Upa o quê", value: servicos, inline: false },
-        { name: "5. Tempo p/ upar 1 → max", value: form.tempo.value || "—", inline: true },
-        { name: "6. Já upou antes / prova", value: form.prova.value || "—", inline: false },
-        { name: "7. Hack ou na mão", value: form.hack.value || "—", inline: true },
-        { name: "8. Contas/dia", value: form.contas.value || "—", inline: true },
-        { name: "9. Por que confiar", value: form.confianca.value || "—", inline: false }
-      ],
-      footer: { text: "MYSTIC FORMULÁRIO" },
-      timestamp: new Date().toISOString()
+    // Prepara os dados igual ao que o Apps Script espera
+    const dadosParaEnviar = {
+      nick: form.nick.value.trim(),
+      level: form.level.value,
+      upto: form.upto.value,
+      servicos: servicos,
+      tempo: form.tempo.value,
+      prova: form.prova.value,
+      hack: form.hack.value,
+      contas: form.contas.value,
+      confianca: form.confianca.value
     };
 
     try {
-      const res = await fetch(WEBHOOK_URL, {
+      const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: "MYSTIC FORMULÁRIO",
-          embeds: [embed]
-        })
+        body: JSON.stringify(dadosParaEnviar)
       });
 
-      if (res.ok) {
-        document.getElementById('success').textContent = "✅ Respostas enviadas para o Discord!";
-        document.getElementById('success').style.display = 'block';
+      const resultado = await res.json();
+
+      if (resultado.status === "sucesso") {
+        successBox.textContent = "✅ Respostas enviadas e salvas com sucesso!";
+        successBox.style.background = "rgba(34,197,94,0.15)";
+        successBox.style.borderColor = "#22c55e";
+        successBox.style.color = "#86efac";
+        successBox.style.display = 'block';
         form.reset();
+      } else if (resultado.status === "erro") {
+        // Mostra a mensagem de erro vinda da planilha (ex: Nick já enviado)
+        successBox.textContent = "❌ " + resultado.mensagem;
+        successBox.style.background = "rgba(239,68,68,0.15)";
+        successBox.style.borderColor = "#ef4444";
+        successBox.style.color = "#fca5a5";
+        successBox.style.display = 'block';
       } else {
-        throw new Error("Falha no envio");
+        throw new Error("Erro desconhecido");
       }
     } catch (err) {
-      document.getElementById('success').textContent = "❌ Erro ao enviar. Tente novamente.";
-      document.getElementById('success').style.background = "rgba(239,68,68,0.15)";
-      document.getElementById('success').style.borderColor = "#ef4444";
-      document.getElementById('success').style.color = "#fca5a5";
-      document.getElementById('success').style.display = 'block';
+      successBox.textContent = "❌ Erro de conexão. Tente novamente mais tarde.";
+      successBox.style.background = "rgba(239,68,68,0.15)";
+      successBox.style.borderColor = "#ef4444";
+      successBox.style.color = "#fca5a5";
+      successBox.style.display = 'block';
     }
 
-    setTimeout(() => {
-      document.getElementById('success').style.display = 'none';
-      document.getElementById('success').style.background = "rgba(34,197,94,0.15)";
-      document.getElementById('success').style.borderColor = "#22c55e";
-      document.getElementById('success').style.color = "#86efac";
-    }, 6000);
+    // Restaura o botão e esconde a mensagem depois de 6 segundos
+    btnSubmit.textContent = textoOriginalBtn;
+    btnSubmit.disabled = false;
+    setTimeout(() => { successBox.style.display = 'none'; }, 6000);
   });
 </script>
 
