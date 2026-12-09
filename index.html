@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYSTIC FORMULÁRIO</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    color: #eaeaea;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(20, 20, 35, 0.85);
+    border: 1px solid rgba(138, 43, 226, 0.5);
+    border-radius: 18px;
+    padding: 35px 30px;
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.35),
+                0 0 80px rgba(75, 0, 130, 0.25);
+    backdrop-filter: blur(8px);
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #a855f7, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #c4b5fd;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+    border-radius: 10px;
+    color: #f3f4f6;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.25s;
+    font-family: inherit;
+  }
+
+  input:focus, textarea:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  textarea { resize: vertical; min-height: 70px; }
+
+  .checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.9rem;
+  }
+
+  .checkbox-item:hover {
+    border-color: #a855f7;
+    background: rgba(168, 85, 247, 0.12);
+  }
+
+  .checkbox-item input {
+    accent-color: #a855f7;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(90deg, #7c3aed, #a855f7, #6366f1);
+    background-size: 200% auto;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  }
+
+  button:hover {
+    background-position: right center;
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.8);
+    transform: translateY(-2px);
+  }
+
+  button:active { transform: translateY(0); }
+
+  .success {
+    display: none;
+    margin-top: 18px;
+    padding: 14px;
+    text-align: center;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid #22c55e;
+    border-radius: 10px;
+    color: #86efac;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 500px) {
+    .checkbox-group { grid-template-columns: 1fr; }
+    h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>MYSTIC FORMULÁRIO</h1>
+  <p class="subtitle">Serviço de Up • Blox Fruits</p>
+
+  <form id="mysticForm">
+    <div class="field">
+      <label for="nick">1. Seu nick no Discord</label>
+      <input type="text" id="nick" name="nick" placeholder="ex: mystic#0001" required>
+    </div>
+
+    <div class="field">
+      <label for="level">2. Qual seu level no Blox Fruits?</label>
+      <input type="text" id="level" name="level" placeholder="ex: 2600" required>
+    </div>
+
+    <div class="field">
+      <label for="upto">3. Você upa conta até qual level?</label>
+      <input type="text" id="upto" name="upto" placeholder="ex: até 2550, até 2600" required>
+    </div>
+
+    <div class="field">
+      <label>4. Você upa o que?</label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" name="servico" value="Level"> Level</label>
+        <label class="checkbox-item"><input type="checkbox" name="servico" value="Maestria / Mastery"> Maestria / Mastery</label>
+        <label class="checkbox-item"><input type="checkbox" name="servico" value="Dinheiro / Beli"> Dinheiro / Beli</label>
+        <label class="checkbox-item"><input type="checkbox" name="servico" value="Fragmentos"> Fragmentos</label>
+        <label class="checkbox-item"><input type="checkbox" name="servico" value="Raça V4"> Raça V4</label>
+        <label class="checkbox-item"><input type="checkbox" name="servico" value="Raid / Fruta"> Raid / Fruta</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="tempo">5. Quanto tempo demora pra upar do level 1 ao max?</label>
+      <input type="text" id="tempo" name="tempo" placeholder="ex: 3 dias" required>
+    </div>
+
+    <div class="field">
+      <label for="prova">6. Já upou conta de alguém antes? Tem prova / print?</label>
+      <textarea id="prova" name="prova" placeholder="Cole o link da print ou descreva"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="hack">7. Usa hack / script pra upar ou é na mão?</label>
+      <input type="text" id="hack" name="hack" placeholder="ex: na mão" required>
+    </div>
+
+    <div class="field">
+      <label for="contas">8. Quantas contas consegue upar por dia?</label>
+      <input type="text" id="contas" name="contas" placeholder="ex: 5 contas" required>
+    </div>
+
+    <div class="field">
+      <label for="confianca">9. Por que a gente pode confiar nossas contas pra você upar?</label>
+      <textarea id="confianca" name="confianca" placeholder="Explique o motivo"></textarea>
+    </div>
+
+    <button type="submit">Enviar Respostas</button>
+    <div class="success" id="success"></div>
+  </form>
+</div>
+
+<script>
+  // 🔴 COLE AQUI A URL DO SEU WEBHOOK
+  const WEBHOOK_URL = "https://discord.com/api/webhooks/1580215318004109415/l-c1dE2ljPx4IwLGHOxhJ2_tSrarqA28WhGZshqodVH8Kgul70wdrFmUu_c4Oz9KxYSA";
+
+  document.getElementById('mysticForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+
+    const servicos = [...form.querySelectorAll('input[name="servico"]:checked')]
+                     .map(c => c.value).join(', ') || 'Nenhum';
+
+    const embed = {
+      title: "MYSTIC FORMULÁRIO – Nova Resposta",
+      color: 0xa855f7,
+      fields: [
+        { name: "1. Nick no Discord", value: form.nick.value || "—", inline: true },
+        { name: "2. Level no Blox Fruits", value: form.level.value || "—", inline: true },
+        { name: "3. Upa até qual level", value: form.upto.value || "—", inline: true },
+        { name: "4. Upa o quê", value: servicos, inline: false },
+        { name: "5. Tempo p/ upar 1 → max", value: form.tempo.value || "—", inline: true },
+        { name: "6. Já upou antes / prova", value: form.prova.value || "—", inline: false },
+        { name: "7. Hack ou na mão", value: form.hack.value || "—", inline: true },
+        { name: "8. Contas/dia", value: form.contas.value || "—", inline: true },
+        { name: "9. Por que confiar", value: form.confianca.value || "—", inline: false }
+      ],
+      footer: { text: "MYSTIC FORMULÁRIO" },
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: "MYSTIC FORMULÁRIO",
+          embeds: [embed]
+        })
+      });
+
+      if (res.ok) {
+        document.getElementById('success').textContent = "✅ Respostas enviadas para o Discord!";
+        document.getElementById('success').style.display = 'block';
+        form.reset();
+      } else {
+        throw new Error("Falha no envio");
+      }
+    } catch (err) {
+      document.getElementById('success').textContent = "❌ Erro ao enviar. Tente novamente.";
+      document.getElementById('success').style.background = "rgba(239,68,68,0.15)";
+      document.getElementById('success').style.borderColor = "#ef4444";
+      document.getElementById('success').style.color = "#fca5a5";
+      document.getElementById('success').style.display = 'block';
+    }
+
+    setTimeout(() => {
+      document.getElementById('success').style.display = 'none';
+      document.getElementById('success').style.background = "rgba(34,197,94,0.15)";
+      document.getElementById('success').style.borderColor = "#22c55e";
+      document.getElementById('success').style.color = "#86efac";
+    }, 6000);
+  });
+</script>
+
+</body>
+</html>
